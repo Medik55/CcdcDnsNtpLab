@@ -1,0 +1,14 @@
+TryHackMe Labs:
+- **Linux Fundamentals Parts 1/2/3**
+- CyberSecurity101 Networking Section
+   - **Networking concepts**
+   - **Networking essentials**
+   - Networking core protocols
+   - Networking secure protocols
+- PreSecurity
+   - **What is Networking**
+   - **Intro to LAN**
+   - OSI Model
+   - Packets and Frames
+   - Extending your network
+   - **DNS in Detail**

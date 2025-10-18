@@ -1,0 +1,5 @@
+zone "ccdc.lab" {
+	type master;
+	file "/etc/bind/db.ccdc.lab";
+	allow-update { none; };
+};

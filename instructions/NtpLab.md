@@ -1,0 +1,52 @@
+# NTP
+- `date` - shows current date and time
+- `timedatectl status` - shows more information about dates
+- `timedatectl list-timezones` - lists all timezones
+	- pick timezone closest `America/Kentucky/Louisville`
+	- `timedatectl set-timezone America/Kentucky/Louisville`
+- `systemctl status systemd-timesyncd` - ntp reception service
+
+# Chrony
+- `apt install chrony -y` - on both client and server
+- parts: 
+	- chronyd - daemon, syncs time
+	- chronyc - command prompt that we can configure
+	- `cat /etc/chrony/chrony.conf` - config file for chrony
+		- set ntp servers within
+- `chronyc sources` - shows current sources for ntp
+	-  `-v` - more info (verbose)
+- `chronyc tracking` - check time sync status info
+- On Server:
+	- `nano /etc/chrony/chrony.conf`
+	- comment out current ntp sources
+	- add your own (pick 2)
+		- **time.nist.gov**
+		- us.pool.ntp.org
+		- time.google.com
+		- **time.cloudflare.com**
+			- `server ip.addr.of.mchn iburst minpoll 5 maxpoll 7`
+			- iburst - bursts of ntp then averages
+			- minpoll 5 - 2^5 seconds (32 seconds) minimum between requests
+			- maxpoll 7 - 2^7 seconds (128 seconds) maximum between requests
+	- `systemctl restart chrony`
+	- `timedatectl status` - check status update
+- On Client:
+	- nano /etc/chrony/chrony.conf
+	- set current ntp source to ip of ntp server
+		- find ip address with `ip a`, possibly pipe into `grep inet`
+		-  `server ip.addr.of.mchn iburst minpoll 5 maxpoll 7`
+		- `systemctl restart chrony`
+	- `chronyc sources` - check sources
+	- `chronyc tracking` - more info
+	- `timedatectl status` - 
+- Remember to:
+	- systemctl stop systemd-timesyncd
+	- systemclt disable systemd-timesyncd
+	- systemctl enable chrony
+	- systemctl start chrony
+	- systemctl status chrony
+	- chronyc tracking
+	- timedatectl status
+	- systemctl restart chrony
+	- chronyc sources
+	- chronyc clients

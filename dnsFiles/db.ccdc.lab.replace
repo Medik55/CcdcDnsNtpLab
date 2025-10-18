@@ -1,0 +1,16 @@
+$TTL 604800
+@ IN SOA dnsServer.ccdc.lab. admin.ccdc.lab. (
+1; Serial
+604800; Refresh
+86400; Retry
+2419200; Expire
+604800 ) ; Negative Cache TTL
+);
+
+; Name Servers
+@ IN NS dnsServer.ccdc.lab.
+
+; A Records
+#dnstest IN A IP.OF.THE.MACHINE
+dnsServer IN A 192.168.56.2
+dnsClient IN A 192.168.56.3

@@ -1,0 +1,31 @@
+# Service configuration reference
+SERVICES = {
+  'server' => {
+    ip: '192.168.26.1',
+    ports: { 6379 => 6379 }
+  },
+  'client' => {
+    ip: '192.168.26.2',
+    ports: { 8080 => 8080 }
+  }
+}
+
+Vagrant.configure("2") do |config|
+  # Common configuration
+  config.vm.box = "generic/debian10"
+  config.vm.box_version = "4.3.12"
+
+  # DnsNtp Server Vm
+  config.vm.define "server" do |server|
+    server.vm.hostname = "ccdcServer"
+    server.vm.network "private_network", ip: SERVICES['server'][:ip]
+  end
+
+  # DnsNtp Client Vm
+  config.vm.define "client" do |client|
+    client.vm.hostname = "ccdcClient"
+    client.vm.network "private_network", ip: SERVICES['client'][:ip]
+  end
+  
+end
+

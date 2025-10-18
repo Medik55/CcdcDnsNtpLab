@@ -1,0 +1,6 @@
+DNS - forward lookups (find an ip address for a website name)
+	- reverse lookups (find a domain name for an ip address)
+	
+- put in your own dns records
+	- DNS poisoning
+

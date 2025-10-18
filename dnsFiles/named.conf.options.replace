@@ -1,0 +1,29 @@
+options {
+	directory "/var/cache/bind";
+	
+	#// no forwarders - this server will perform full recursion
+	#// forwarders { };
+	
+	#// allow queries only from your subnet
+	allow-query {
+		192.168.56.0/24;
+	};
+	
+	#// allow recursive queries only from your subnet
+	allow-recursion {
+		192.168.56.0/24;
+	};
+	
+	recursion yes;
+	
+	#// enables auto validation of received dns info
+	dnssec-validation auto;
+	
+	#// listen only on this servers ip
+	listen-on {
+		192.168.56.2;
+	};
+	
+	#// disable IPv6 completely
+	#// listen-on-v6 { none; };
+};

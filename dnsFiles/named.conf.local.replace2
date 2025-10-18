@@ -1,0 +1,11 @@
+zone "ccdc.lab" { # the name is whatever you pick
+	type master;
+	file "/etc/bind/db.ccdc.lab";
+	allow-update { none; };
+};
+
+zone "56.168.192.in-addr.arpa" {
+	type master;
+	file "/etc/bind/db.192.168.56";
+	allow-update { none; };
+};
